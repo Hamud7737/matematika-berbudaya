@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140803">
+<meta name="description" content="Perangkat ajar matematika SD: belajar keliling dan luas lewat motif batik sogan.">
+<title>Matematika Berbudaya - Perangkat Ajar SD</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --dark:#140803;--brown:#4a2410;--soga:#8a4a1c;--caramel:#c9803a;--gold:#e08a3e;--sand:#f6ece0;--sand2:#ead7bd;--ink:#2a1a10;--line:#dfcbb0;--muted:#6b5744;
+ --batik:url("batik.svg");
+ --parang:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><g fill='none' stroke='%23e08a3e' stroke-width='2.4' stroke-linecap='round'><path d='M0 40 C10 30 10 20 20 20 S30 10 40 0'/><path d='M0 20 C5 15 5 10 10 10 S15 5 20 0'/><path d='M20 40 C25 35 25 30 30 30 S35 25 40 20'/></g></svg>");
+ --disp:'Bricolage Grotesque','Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0}
+p,li{max-width:68ch}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background-color:var(--dark);
+ padding:clamp(56px,9vw,112px) 22px clamp(84px,11vw,124px);
+ background-image:linear-gradient(100deg,rgba(20,8,3,.97) 30%,rgba(20,8,3,.62) 62%,rgba(20,8,3,.12) 100%),var(--batik);
+ background-size:auto,300px 300px}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:var(--parang) repeat-x,var(--brown)}
+.hero-in{max-width:1040px;margin:auto}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.25rem);max-width:520px;margin:0 0 22px;color:#f3e3cc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{border:1.5px solid rgba(224,138,62,.7);color:#f6d9b3;border-radius:999px;padding:3px 14px;font-size:.92rem;font-weight:600}
+.cta{display:inline-block;background:var(--gold);color:var(--dark);font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:0 10px 10px 0;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+
+/* Navigasi */
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--gold);display:flex;gap:4px;padding:8px 12px;justify-content:center;box-shadow:0 2px 10px rgba(20,8,3,.08)}
+nav a{padding:9px 18px;border-radius:999px;text-decoration:none;color:var(--brown);font-weight:800;display:flex;align-items:center;gap:6px}
+nav a:hover{background:var(--sand2)}
+nav a.on{background:var(--brown);color:#fff}
+nav .ic{display:none}
+
+main{max-width:1040px;margin:auto;padding:44px 22px 20px;scroll-margin-top:68px}
+.page{display:none}.page.show{display:block}
+h2{color:var(--brown);font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800}
+h2::after{content:"";display:block;width:64px;height:5px;background:var(--gold);margin-top:12px;border-radius:3px}
+h3{color:var(--soga);font-size:1.4rem;font-weight:800;margin:1.9em 0 .5em}
+.meta{color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two .formula{margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.card{background:#fff;padding:20px;border-radius:14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);border-left:8px solid var(--soga);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card b{font-family:var(--disp);font-size:1.25rem;color:var(--brown)}
+.card span{font-size:.95rem;color:var(--muted)}
+.kain-besar{height:clamp(130px,22vw,220px);border-radius:16px;margin:22px 0;border:4px solid var(--gold);background:var(--batik) center/240px 240px}
+
+.formula{background:var(--brown);color:#fff;padding:16px 20px;border-radius:12px;margin:14px 0;font-weight:700}
+.formula em{color:#f3b15f;font-style:normal}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:11px 16px;text-align:left;vertical-align:top}
+th{background:var(--sand2);width:30%;color:var(--brown)}
+details{background:#fff;padding:12px 16px;border-radius:12px;border-left:6px solid var(--caramel)}
+summary{cursor:pointer;font-weight:800}
+
+button{background:var(--soga);color:#fff;border:0;padding:13px 24px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;margin:12px 8px 0 0;min-height:46px;transition:background .15s}
+button:hover{background:var(--brown)}
+button.ghost{background:#fff;color:var(--soga);border:2px solid var(--soga)}
+button.ghost:hover{background:var(--sand2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.lab{background:#fff;border-radius:16px;padding:20px;border:2px solid var(--line);margin:16px 0}
+.lab-body{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center}
+.lab label{font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+input[type=number]{width:92px;padding:10px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;margin-left:6px;background:#fff;color:var(--ink)}
+.out{display:flex;gap:12px;flex-wrap:wrap}
+.lab-body .out{flex-direction:column}
+.pill{flex:1 1 140px;background:var(--sand);border-radius:12px;padding:12px 16px}
+.pill small{display:block;color:var(--muted)}
+.pill b{font-family:var(--disp);font-size:2rem;color:var(--brown)}
+.pill.g b{color:var(--soga)}
+svg.draw{width:100%;max-width:440px;height:auto;display:block;margin:10px auto 0}
+
+.kain{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:var(--dark);padding:8px;border-radius:12px;max-width:540px;border:4px solid var(--gold);touch-action:none;user-select:none;-webkit-user-select:none}
+.kain button{aspect-ratio:1;margin:0;padding:0;min-height:0;border-radius:4px;background:#3a1d0d;border:0;transition:background .12s}
+.kain button.on{background:var(--gold)}
+
+.q{background:#fff;padding:16px 18px;margin:14px 0;border-radius:14px;border-left:6px solid var(--soga)}
+.q p{margin:0 0 6px}
+.q label{display:block;padding:9px 10px;border-radius:10px;cursor:pointer}
+.q label:hover{background:var(--sand)}
+.q input[type=radio]{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--soga)}
+#lkpd-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lkpd-form .q{margin:0}
+.fb{display:block;margin-top:6px;font-weight:800}
+.ok{color:#17703a}.no{color:#a8321f}
+.bar{height:12px;background:var(--sand2);border-radius:99px;overflow:hidden;margin:16px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--soga),var(--gold));transition:width .4s}
+.score{font-weight:800;color:var(--brown)}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.tile{background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.tile i{display:block;height:170px;background-color:var(--dark);background-position:center}
+.tile.b i{background-image:var(--batik);background-size:210px 210px}
+.tile.p i{background-image:var(--parang);background-size:40px 40px}
+.tile div{padding:14px 16px}.tile b{color:var(--brown)}.tile p{margin:4px 0 0;font-size:.95rem}
+
+footer{position:relative;text-align:center;padding:64px 20px 36px;color:var(--muted);font-size:.92rem;margin-top:36px}
+footer::before{content:"";position:absolute;inset:0 0 auto 0;height:40px;background:var(--parang) repeat-x,var(--brown)}
+
+@media (max-width:900px){
+ .grid{grid-template-columns:1fr 1fr}
+ .lab-body{grid-template-columns:1fr}
+ .lab-body .out{flex-direction:row}
+}
+@media (max-width:640px){
+ body{font-size:16px;padding-bottom:82px}
+ .hero{background-size:auto,220px 220px}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:3px solid var(--gold);gap:0;justify-content:space-between;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(20,8,3,.2)}
+ nav a{flex:1;flex-direction:column;gap:0;text-align:center;padding:6px 0;font-size:.72rem;border-radius:12px}
+ nav .ic{display:block;font-size:1.25rem;line-height:1.2}
+ main{padding:30px 16px 10px;scroll-margin-top:0}
+ .grid{gap:10px}.card{padding:14px}
+ .two,#lkpd-form{grid-template-columns:1fr}
+ .two .formula{margin:0 0 10px}
+ table,tbody,tr,th,td{display:block;width:100%}
+ th{border-bottom:0;padding-bottom:2px}
+ td{border-top:0;padding-top:6px;margin-bottom:6px}
+ .kain{margin-right:auto}
+ .lab{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav,.hero,button,footer,.kain-besar{display:none}.page{display:none}.page.show{display:block}body{padding:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <h1>Matematika Berbudaya</h1>
+    <p>Belajar keliling dan luas lewat motif batik cokelat sogan. Siswa menghitung, sekaligus mengenal dan bangga pada budayanya.</p>
+    <ul class="chips"><li>Kelas 4 SD</li><li>Fase B</li><li>2 x 35 menit</li></ul>
+    <a class="cta" href="#media">Coba kain batik interaktif</a>
+    <a class="cta alt" href="#modul">Lihat modul ajar</a>
+  </div>
+</header>
+<nav id="nav" aria-label="Menu utama">
+  <a href="#beranda"><span class="ic">🏠</span>Beranda</a><a href="#materi"><span class="ic">📖</span>Materi</a><a href="#modul"><span class="ic">📋</span>Modul</a>
+  <a href="#media"><span class="ic">🎨</span>Media</a><a href="#lkpd"><span class="ic">✏️</span>LKPD</a><a href="#budaya"><span class="ic">🧵</span>Budaya</a>
+</nav>
+
+<main id="isi">
+<section id="beranda" class="page">
+  <h2>Tentang program ini</h2>
+  <p>Program ini memperkuat enkulturasi, yaitu proses anak menyerap dan mewarisi budaya, lewat pelajaran matematika. Contoh dan soalnya diambil dari kehidupan budaya di sekitar siswa.</p>
+  <div class="kain-besar" role="img" aria-label="Motif batik bunga cokelat"></div>
+  <div class="grid">
+    <a class="card" href="#materi"><b>Materi</b><span>Keliling dan luas dengan motif batik</span></a>
+    <a class="card" href="#modul"><b>Modul Ajar</b><span>Rencana pembelajaran siap pakai</span></a>
+    <a class="card" href="#media"><b>Media</b><span>Kain batik interaktif dan kuis</span></a>
+    <a class="card" href="#lkpd"><b>LKPD</b><span>Lembar kerja dengan cek jawaban</span></a>
+  </div>
+  <h3>Tujuan</h3>
+  <ul>
+    <li>Siswa memahami konsep matematika lewat konteks budaya.</li>
+    <li>Siswa mengenal dan bangga pada budaya daerahnya.</li>
+    <li>Guru mendapat perangkat ajar yang lengkap dan mudah diubah.</li>
+  </ul>
+</section>
+
+<section id="materi" class="page">
+  <h2>Keliling dan Luas dengan Motif Batik</h2>
+  <p class="meta">Kelas 4 SD, Fase B. Konteks: batik sogan. Ganti dengan budaya daerah kamu.</p>
+  <h3>Mengenal motif batik</h3>
+  <p>Kain batik tersusun dari motif yang diulang. Pada motif bunga di kain sogan, bunga-bunga tersusun di dalam bidang belah ketupat. Belah ketupat dan persegi adalah bangun datar yang bisa kita hitung keliling dan luasnya.</p>
+  <div class="two">
+    <div>
+      <h3>Keliling</h3>
+      <p>Keliling adalah panjang garis di sekeliling bangun. Bayangkan malam (lilin batik) yang digoreskan mengikuti tepi motif.</p>
+      <div class="formula">Keliling persegi = 4 × <em>sisi</em><br>Keliling persegi panjang = 2 × (<em>panjang</em> + <em>lebar</em>)</div>
+    </div>
+    <div>
+      <h3>Luas</h3>
+      <p>Luas adalah banyak petak satuan yang menutupi bangun, seperti petak warna pada selembar kain.</p>
+      <div class="formula">Luas persegi = <em>sisi</em> × <em>sisi</em><br>Luas persegi panjang = <em>panjang</em> × <em>lebar</em></div>
+    </div>
+  </div>
+
+  <h3>Coba sendiri: kain persegi panjang</h3>
+  <div class="lab">
+    <div class="lab-body">
+      <div>
+        <div class="row">
+          <label>Panjang <input type="number" id="p" value="12" min="1" max="30" inputmode="numeric"> cm</label>
+          <label>Lebar <input type="number" id="l" value="5" min="1" max="30" inputmode="numeric"> cm</label>
+        </div>
+        <svg class="draw" id="gbr" viewBox="0 0 340 200" role="img" aria-label="Gambar persegi panjang"></svg>
+      </div>
+      <div class="out">
+        <div class="pill"><small>Keliling</small><b id="rk">-</b> cm</div>
+        <div class="pill g"><small>Luas</small><b id="rl">-</b> cm²</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Contoh soal</h3>
+  <p>Sebuah sapu tangan batik berbentuk persegi dengan sisi 30 cm. Berapa keliling dan luasnya?</p>
+  <details><summary>Lihat pembahasan</summary>
+    <p>Keliling = 4 × 30 = 120 cm. Luas = 30 × 30 = 900 cm².</p></details>
+</section>
+
+<section id="modul" class="page">
+  <h2>Modul Ajar</h2>
+  <table>
+    <tr><th>Mata pelajaran</th><td>Matematika</td></tr>
+    <tr><th>Kelas / Fase</th><td>IV / B</td></tr>
+    <tr><th>Alokasi waktu</th><td>2 × 35 menit</td></tr>
+    <tr><th>Elemen</th><td>Pengukuran dan Geometri</td></tr>
+    <tr><th>Tujuan pembelajaran</th><td>Siswa dapat menghitung keliling dan luas persegi dan persegi panjang pada motif batik.</td></tr>
+    <tr><th>Profil Pelajar Pancasila</th><td>Berkebinekaan global, bernalar kritis, gotong royong</td></tr>
+    <tr><th>Media</th><td>Kain atau gambar batik, kertas berpetak, kain batik interaktif di website ini</td></tr>
+  </table>
+  <h3>Langkah pembelajaran</h3>
+  <ol>
+    <li><b>Pembuka (10 menit):</b> Guru menunjukkan kain batik dan bertanya, "Bentuk apa saja yang kalian lihat?"</li>
+    <li><b>Inti (45 menit):</b> Guru menjelaskan keliling dan luas. Siswa berkelompok mengerjakan LKPD dengan mengukur motif pada kertas berpetak.</li>
+    <li><b>Presentasi (10 menit):</b> Tiap kelompok menjelaskan hasilnya.</li>
+    <li><b>Penutup (5 menit):</b> Refleksi: "Apa yang kamu pelajari tentang batik dan matematika hari ini?"</li>
+  </ol>
+  <h3>Asesmen</h3>
+  <p>Diagnostik: tanya jawab pembuka. Formatif: LKPD dan presentasi. Sumatif: kuis di halaman Media.</p>
+  <button onclick="window.print()">Cetak modul ini</button>
+</section>
+
+<section id="media" class="page">
+  <h2>Media Pembelajaran</h2>
+  <h3>Kain batik interaktif</h3>
+  <p>Sentuh atau geser untuk mewarnai kain. Satu petak = 1 cm × 1 cm. Lihat bagaimana luas dan keliling berubah. Coba buat huruf L atau persegi!</p>
+  <div class="lab">
+    <div class="lab-body">
+      <div class="kain" id="kain" role="group" aria-label="Kain batik petak"></div>
+      <div>
+        <div class="out">
+          <div class="pill g"><small>Luas (petak berwarna)</small><b id="kl">0</b> cm²</div>
+          <div class="pill"><small>Keliling (garis tepi)</small><b id="kk">0</b> cm</div>
+        </div>
+        <button id="acak">Isi acak</button><button id="hapus" class="ghost">Kosongkan</button>
+      </div>
+    </div>
+  </div>
+
+  <h3>Kuis motif batik</h3>
+  <div id="kuis"></div>
+  <button id="kuisCek">Periksa kuis</button>
+  <p class="score" id="kuisSkor" role="status"></p>
+
+  <h3>Video pendukung</h3>
+  <p>Tambahkan tautan video pilihan kamu, misalnya proses membatik atau penjelasan keliling dan luas.</p>
+  <ul><li><a href="#" target="_blank" rel="noopener">Video proses membatik (ganti tautan)</a></li>
+  <li><a href="#" target="_blank" rel="noopener">Video keliling dan luas (ganti tautan)</a></li></ul>
+</section>
+
+<section id="lkpd" class="page">
+  <h2>LKPD: Kain Batik Kelompokku</h2>
+  <p class="meta">Nama kelompok: ____________ Anggota: ____________</p>
+  <p>Petunjuk: ukur motif pada kertas berpetak, lalu isi jawaban. Satu petak = 1 cm.</p>
+  <div id="lkpd-form"></div>
+  <button id="cek">Cek jawaban</button>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="score" id="skor" role="status"></p>
+</section>
+
+<section id="budaya" class="page">
+  <h2>Info Budaya</h2>
+  <h3>Batik sogan</h3>
+  <p>Batik sogan adalah batik klasik berwarna cokelat. Warna cokelatnya berasal dari celupan kulit pohon soga. Batik adalah kain bergambar yang dibuat dengan menutup bagian kain memakai malam (lilin), lalu mewarnainya. UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda pada 2009.</p>
+  <h3>Galeri motif</h3>
+  <div class="gal">
+    <div class="tile b"><i></i><div><b>Bunga dalam belah ketupat</b><p>Bunga yang tersusun di bidang belah ketupat. Cocok untuk belajar bangun datar dan pola.</p></div></div>
+    <div class="tile p"><i></i><div><b>Parang</b><p>Garis miring bergelombang yang berulang. Cocok untuk belajar pola bilangan.</p></div></div>
+  </div>
+  <p class="meta">Untuk budaya daerah lain, ganti isi bagian ini, misalnya anyaman, songket, congklak, atau rumah adat.</p>
+</section>
+</main>
+<footer>Matematika Berbudaya. Dibuat untuk pembelajaran SD.</footer>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const links=[...document.querySelectorAll('#nav a')];
+let pertama=true;
+function show(){
+  const id=(location.hash||'#beranda').slice(1);
+  const t=pages.find(p=>p.id===id)||pages[0];
+  pages.forEach(p=>p.classList.toggle('show',p===t));
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t.id));
+  if(pertama){window.scrollTo(0,0);pertama=false;}
+  else document.getElementById('isi').scrollIntoView();
+}
+window.addEventListener('hashchange',show);show();
+
+const P=document.getElementById('p'),L=document.getElementById('l');
+function calc(){
+  const p=Math.max(1,Math.min(30,+P.value||1)), l=Math.max(1,Math.min(30,+L.value||1));
+  const s=Math.min(250/p,140/l), w=p*s, h=l*s, x=(340-w)/2-10, y=(170-h)/2+8;
+  let g='';
+  for(let i=1;i<p;i++) g+=`<line x1="${x+i*s}" y1="${y}" x2="${x+i*s}" y2="${y+h}"/>`;
+  for(let j=1;j<l;j++) g+=`<line x1="${x}" y1="${y+j*s}" x2="${x+w}" y2="${y+j*s}"/>`;
+  document.getElementById('gbr').innerHTML=
+   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e08a3e" fill-opacity=".4" stroke="#4a2410" stroke-width="3"/>`+
+   `<g stroke="#4a2410" stroke-opacity=".3">${g}</g>`+
+   `<text x="${x+w/2}" y="${y+h+20}" text-anchor="middle" font-size="14" font-weight="700" fill="#4a2410">${p} cm</text>`+
+   `<text x="${x+w+8}" y="${y+h/2+5}" font-size="14" font-weight="700" fill="#4a2410">${l} cm</text>`;
+  document.getElementById('rk').textContent=2*(p+l);
+  document.getElementById('rl').textContent=p*l;
+}
+P.oninput=L.oninput=calc;calc();
+
+const R=6,C=10,cells=Array(R*C).fill(false);
+const kain=document.getElementById('kain');
+function hitung(){
+  let luas=0,kel=0;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    if(!cells[r*C+c])continue;luas++;
+    [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([a,b])=>{
+      if(a<0||b<0||a>=R||b>=C||!cells[a*C+b])kel++;
+    });
+  }
+  document.getElementById('kl').textContent=luas;
+  document.getElementById('kk').textContent=kel;
+}
+function gambar(){
+  [...kain.children].forEach((b,i)=>{b.classList.toggle('on',cells[i]);b.setAttribute('aria-pressed',cells[i]);});
+  hitung();
+}
+for(let i=0;i<R*C;i++){
+  const b=document.createElement('button');
+  b.dataset.i=i;b.setAttribute('aria-label','Petak '+(i+1));
+  kain.appendChild(b);
+}
+let mode=null;
+kain.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  e.preventDefault();const i=+b.dataset.i;mode=!cells[i];cells[i]=mode;gambar();
+});
+kain.addEventListener('pointermove',e=>{
+  if(mode===null)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  const b=el&&el.closest?el.closest('#kain button'):null;
+  if(b){const i=+b.dataset.i;if(cells[i]!==mode){cells[i]=mode;gambar();}}
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>kain.addEventListener(ev,()=>{mode=null;}));
+kain.addEventListener('click',e=>{
+  if(e.detail!==0)return;
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i;cells[i]=!cells[i];gambar();
+});
+document.getElementById('hapus').onclick=()=>{cells.fill(false);gambar();};
+document.getElementById('acak').onclick=()=>{for(let i=0;i<cells.length;i++)cells[i]=Math.random()<.4;gambar();};
+gambar();
+
+// ===== Kuis (edit di sini) =====
+const kuis=[
+ {t:'Sapu tangan batik persegi, sisi 20 cm. Berapa kelilingnya (cm)?',o:['80','40','60','400'],a:0,e:'Keliling = 4 × 20 = 80 cm.'},
+ {t:'Kain batik persegi panjang 50 cm × 30 cm. Berapa luasnya (cm²)?',o:['160','1500','800','80'],a:1,e:'Luas = 50 × 30 = 1500 cm².'},
+ {t:'Bidang motif berbentuk persegi, sisi 10 cm. Berapa luasnya (cm²)?',o:['40','20','1000','100'],a:3,e:'Luas = 10 × 10 = 100 cm².'},
+ {t:'Selendang batik persegi panjang 15 cm × 10 cm. Berapa kelilingnya (cm)?',o:['25','50','150','30'],a:1,e:'Keliling = 2 × (15 + 10) = 50 cm.'}
+];
+document.getElementById('kuis').innerHTML=kuis.map((q,i)=>
+ `<div class="q"><p><b>${i+1}.</b> ${q.t}</p>`+
+ q.o.map((o,j)=>`<label><input type="radio" name="k${i}" value="${j}">${o}</label>`).join('')+
+ `<span class="fb" id="kf${i}"></span></div>`).join('');
+document.getElementById('kuisCek').onclick=()=>{
+  let s=0;
+  kuis.forEach((q,i)=>{
+    const c=document.querySelector(`input[name=k${i}]:checked`),f=document.getElementById('kf'+i);
+    if(c&&+c.value===q.a){s++;f.className='fb ok';f.textContent='Benar! '+q.e;}
+    else{f.className='fb no';f.textContent=c?'Belum tepat. '+q.e:'Pilih satu jawaban dulu.';}
+  });
+  document.getElementById('kuisSkor').textContent=`Skor kamu: ${s} dari ${kuis.length}`;
+};
+
+// ===== LKPD (edit di sini) =====
+const lkpd=[
+ {t:'Motif A berbentuk persegi, sisi 8 cm. Keliling motif A (cm)?',a:32},
+ {t:'Motif A: luas (cm²)?',a:64},
+ {t:'Motif B berbentuk persegi panjang, 12 cm × 5 cm. Keliling (cm)?',a:34},
+ {t:'Motif B: luas (cm²)?',a:60}
+];
+document.getElementById('lkpd-form').innerHTML=lkpd.map((q,i)=>
+ `<div class="q"><p><b>${i+1}.</b> ${q.t}</p>Jawaban: <input type="number" inputmode="numeric" id="l${i}" aria-label="Jawaban ${i+1}"> <span class="fb" id="lf${i}"></span></div>`).join('');
+document.getElementById('cek').onclick=()=>{
+  let s=0;
+  lkpd.forEach((q,i)=>{
+    const v=document.getElementById('l'+i).value,f=document.getElementById('lf'+i);
+    if(v!==''&&+v===q.a){s++;f.className='fb ok';f.textContent='Benar';}
+    else{f.className='fb no';f.textContent='Coba hitung lagi';}
+  });
+  document.getElementById('bar').style.width=(s/lkpd.length*100)+'%';
+  document.getElementById('skor').textContent=`Benar ${s} dari ${lkpd.length}`;
+};
+</script>
+</body>
+</html>

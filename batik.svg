@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="300" viewBox="0 0 300 300">
+<defs>
+<radialGradient id="g"><stop offset="0" stop-color="#e08a3e" stop-opacity=".35"/><stop offset="1" stop-color="#e08a3e" stop-opacity="0"/></radialGradient>
+<g id="p"><path d="M0,-10 C-21,-22 -23,-52 0,-62 C23,-52 21,-22 0,-10Z" fill="#8a3f12" fill-opacity=".38" stroke="#e08a3e" stroke-width="1.7"/><path d="M-8,-20 l4,-6 l4,6 l4,-6 l4,6 M-10,-33 l5,-6 l5,6 l5,-6 l5,6 M-7,-46 l3.5,-5 l3.5,5 l3.5,-5 l3.5,5" fill="none" stroke="#e08a3e" stroke-width="1.1" stroke-linejoin="round"/><circle cy="-57" r="1.4" fill="#e08a3e"/></g>
+<g id="f"><circle r="64" fill="url(#g)"/><use xlink:href="#p"/><use xlink:href="#p" transform="rotate(60)"/><use xlink:href="#p" transform="rotate(120)"/><use xlink:href="#p" transform="rotate(180)"/><use xlink:href="#p" transform="rotate(240)"/><use xlink:href="#p" transform="rotate(300)"/><circle r="10" fill="#8a3f12" fill-opacity=".6" stroke="#e08a3e" stroke-width="1.5"/><circle r="3.4" fill="#e08a3e"/><circle r="16" fill="none" stroke="#e08a3e" stroke-width="2.6" stroke-dasharray="0 8.38" stroke-linecap="round"/></g>
+<path id="d" d="M-9,0 L0,-9 L9,0 L0,9Z" fill="#e08a3e" fill-opacity=".85"/>
+</defs>
+<rect width="300" height="300" fill="#140803"/>
+<path d="M150,0 L300,150 L150,300 L0,150Z" fill="none" stroke="#e08a3e" stroke-width="1.6"/>
+<path d="M150,0 L300,150 L150,300 L0,150Z" transform="translate(150 150) scale(.93) translate(-150 -150)" fill="none" stroke="#e08a3e" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 7"/>
+<path d="M150,0 L300,150 L150,300 L0,150Z" transform="translate(150 150) scale(.86) translate(-150 -150)" fill="none" stroke="#e08a3e" stroke-opacity=".7" stroke-width="1"/>
+<g fill="#e08a3e"><ellipse cx="225" cy="75" rx="2.6" ry="6.5" transform="rotate(45 225 75)"/><ellipse cx="225" cy="225" rx="2.6" ry="6.5" transform="rotate(-45 225 225)"/><ellipse cx="75" cy="225" rx="2.6" ry="6.5" transform="rotate(45 75 225)"/><ellipse cx="75" cy="75" rx="2.6" ry="6.5" transform="rotate(-45 75 75)"/></g>
+<use xlink:href="#d" x="150" y="0"/><use xlink:href="#d" x="300" y="150"/><use xlink:href="#d" x="150" y="300"/><use xlink:href="#d" x="0" y="150"/>
+<use xlink:href="#f" x="150" y="150"/><use xlink:href="#f" x="0" y="0"/><use xlink:href="#f" x="300" y="0"/><use xlink:href="#f" x="0" y="300"/><use xlink:href="#f" x="300" y="300"/>
+</svg>
